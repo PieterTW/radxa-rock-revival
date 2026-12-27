@@ -8,8 +8,8 @@ Goal: see what a current kernel can do on the Rock Pro. NAND keeps the working s
 ## Result: boots on the first try (2026-12-27, 18:37)
 Rockchip's 2013 SD loader starts Linux 6.18.71 with the card's unchanged Alpine.
 - Working: 4 cores, 2 GB RAM, Ethernet, SD card (13.9 MB/s), CPU frequency scaling 312-1608 MHz, clock chip driver, watchdog, LEDs, network time.
-- Seccomp works again, so programs that failed on 3.0 (OpenSSH, chrony) should not need workarounds. See below for OpenSSH.
-- Not working or absent: HDMI (no output described), NAND (not switched on). Not tested: USB devices, Wi-Fi, sound, restart.
+- Seccomp works again: a real OpenSSH login, which failed on 3.0, succeeds. chrony not retested.
+- Not working or absent: HDMI (no output described), NAND (not switched on). Not tested: USB devices, Wi-Fi, sound. Restart works.
 
 ## Serial console
 UART2 is a separate 4-pin row between the SD slot and the micro-USB port: `3.3 RX TX GND` (from [Radxa's photo](https://wiki.radxa.com/Rock/uart)).

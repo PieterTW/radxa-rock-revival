@@ -1,0 +1,185 @@
+--- orig/n.c	2026-12-27 18:41:01.751132451 +0800
++++ linux-6.18.71/drivers/mtd/nand/raw/rockchip-nand-controller.c	2026-12-27 18:47:28.943438477 +0800
+@@ -400,10 +400,47 @@
+ 		NAND_OP_PARSER_PAT_WAITRDY_ELEM(true)),
+ );
+ 
++/* Read-only experiment: only these opcodes may reach the flash */
++static bool rk_nfc_op_is_read_only(const struct nand_operation *op)
++{
++	unsigned int i;
++
++	for (i = 0; i < op->ninstrs; i++) {
++		const struct nand_op_instr *instr = &op->instrs[i];
++
++		if (instr->type == NAND_OP_DATA_OUT_INSTR)
++			return false;
++		if (instr->type != NAND_OP_CMD_INSTR)
++			continue;
++		switch (instr->ctx.cmd.opcode) {
++		case NAND_CMD_READ0:
++		case NAND_CMD_READSTART:
++		case NAND_CMD_RNDOUT:
++		case NAND_CMD_RNDOUTSTART:
++		case NAND_CMD_READID:
++		case NAND_CMD_PARAM:
++		case NAND_CMD_STATUS:
++		case NAND_CMD_RESET:
++		case NAND_CMD_GET_FEATURES:
++			break;
++		default:
++			return false;
++		}
++	}
++
++	return true;
++}
++
+ static int rk_nfc_exec_op(struct nand_chip *chip,
+ 			  const struct nand_operation *op,
+ 			  bool check_only)
+ {
++	if (!rk_nfc_op_is_read_only(op)) {
++		if (!check_only)
++			pr_warn("rk-nand: blocked a command that is not read-only\n");
++		return -EOPNOTSUPP;
++	}
++
+ 	if (!check_only)
+ 		rk_nfc_select_chip(chip, op->cs);
+ 
+@@ -411,7 +448,7 @@
+ 				      check_only);
+ }
+ 
+-static int rk_nfc_setup_interface(struct nand_chip *chip, int target,
++static int __maybe_unused rk_nfc_setup_interface(struct nand_chip *chip, int target,
+ 				  const struct nand_interface_config *conf)
+ {
+ 	struct rk_nfc_nand_chip *rknand = rk_nfc_to_rknand(chip);
+@@ -512,6 +549,9 @@
+ 	struct nand_ecc_ctrl *ecc = &chip->ecc;
+ 	int i, pages_per_blk;
+ 
++	if (1)
++		return -EROFS;	/* read-only experiment */
++
+ 	pages_per_blk = mtd->erasesize / mtd->writesize;
+ 	if ((chip->options & NAND_IS_BOOT_MEDIUM) &&
+ 	    (page < (pages_per_blk * rknand->boot_blks)) &&
+@@ -600,6 +640,9 @@
+ 	u32 tmp;
+ 	u8 *oob;
+ 
++	if (1)
++		return -EROFS;	/* read-only experiment */
++
+ 	nand_prog_page_begin_op(chip, page, 0, NULL, 0);
+ 
+ 	if (buf)
+@@ -758,6 +801,26 @@
+ 	return 0;
+ }
+ 
++/* Scrambler seeds used by Rockchip's vendor FTL, selected by page number */
++static const u16 rk_nfc_seeds[128] = {
++	0x576a, 0x05e8, 0x629d, 0x45a3, 0x649c, 0x4bf0, 0x2342, 0x272e,
++	0x7358, 0x4ff3, 0x73ec, 0x5f70, 0x7a60, 0x1ad8, 0x3472, 0x3612,
++	0x224f, 0x0454, 0x030e, 0x70a5, 0x7809, 0x2521, 0x48f4, 0x5a2d,
++	0x492a, 0x043d, 0x7f61, 0x3969, 0x517a, 0x3b42, 0x769d, 0x0647,
++	0x7e2a, 0x1383, 0x49d9, 0x07b8, 0x2578, 0x4eec, 0x4423, 0x352f,
++	0x5b22, 0x72b9, 0x367b, 0x24b6, 0x7e8e, 0x2318, 0x6bd0, 0x5519,
++	0x1783, 0x18a7, 0x7b6e, 0x7602, 0x4b7f, 0x3648, 0x2c53, 0x6b99,
++	0x0c23, 0x67cf, 0x7e0e, 0x4d8c, 0x5079, 0x209d, 0x244a, 0x747b,
++	0x350b, 0x0e4d, 0x7004, 0x6ac3, 0x7f3e, 0x21f5, 0x7a15, 0x2379,
++	0x1517, 0x1aba, 0x4e77, 0x15a1, 0x04fa, 0x2d61, 0x253a, 0x1302,
++	0x1f63, 0x5ab3, 0x049a, 0x5ae8, 0x1cd7, 0x4a00, 0x30c8, 0x3247,
++	0x729c, 0x5034, 0x2b0e, 0x57f2, 0x00e4, 0x575b, 0x6192, 0x38f8,
++	0x2f6a, 0x0c14, 0x45fc, 0x41df, 0x38da, 0x7ae1, 0x7322, 0x62df,
++	0x5e39, 0x0e64, 0x6d85, 0x5951, 0x5937, 0x6281, 0x33a1, 0x6a32,
++	0x3a5a, 0x2bac, 0x743a, 0x5e74, 0x3b2e, 0x7ec7, 0x4fd2, 0x5d28,
++	0x751f, 0x3ef8, 0x39b1, 0x4e49, 0x746b, 0x6ef6, 0x44be, 0x6db7,
++};
++
+ static int rk_nfc_read_page_hwecc(struct nand_chip *chip, u8 *buf, int oob_on,
+ 				  int page)
+ {
+@@ -805,6 +868,8 @@
+ 
+ 	reinit_completion(&nfc->done);
+ 	writel(INT_DMA, nfc->regs + nfc->cfg->int_en_off);
++	writel(0xc0000000 | rk_nfc_seeds[page & 127],
++	       nfc->regs + nfc->cfg->randmz_off);
+ 	rk_nfc_xfer_start(nfc, NFC_READ, ecc->steps, dma_data,
+ 			  dma_oob);
+ 	ret = wait_for_completion_timeout(&nfc->done,
+@@ -818,6 +883,7 @@
+ 	 */
+ 	ret = rk_nfc_wait_for_xfer_done(nfc);
+ 
++	writel(0, nfc->regs + nfc->cfg->randmz_off);
+ 	dma_unmap_single(nfc->dev, dma_data, mtd->writesize,
+ 			 DMA_FROM_DEVICE);
+ 	dma_unmap_single(nfc->dev, dma_oob, ecc->steps * oob_step,
+@@ -890,7 +956,7 @@
+ static inline void rk_nfc_hw_init(struct rk_nfc *nfc)
+ {
+ 	/* Disable flash wp. */
+-	writel(FMCTL_WP, nfc->regs + NFC_FMCTL);
++	writel(0, nfc->regs + NFC_FMCTL);	/* keep write protect on */
+ 	/* Config default timing 40ns at 150 Mhz NFC clock. */
+ 	writel(0x1081, nfc->regs + NFC_FMWAIT);
+ 	nfc->cur_timing = 0x1081;
+@@ -1112,7 +1178,6 @@
+ static const struct nand_controller_ops rk_nfc_controller_ops = {
+ 	.attach_chip = rk_nfc_attach_chip,
+ 	.exec_op = rk_nfc_exec_op,
+-	.setup_interface = rk_nfc_setup_interface,
+ };
+ 
+ static int rk_nfc_nand_chip_init(struct device *dev, struct rk_nfc *nfc,
+@@ -1140,6 +1205,7 @@
+ 		return -ENOMEM;
+ 
+ 	rknand->nsels = nsels;
++	rknand->timing = 0x1081;	/* same slow default as rk_nfc_hw_init() */
+ 	for (i = 0; i < nsels; i++) {
+ 		ret = of_property_read_u32_index(np, "reg", i, &tmp);
+ 		if (ret) {
+@@ -1167,8 +1233,8 @@
+ 
+ 	nand_set_controller_data(chip, nfc);
+ 
+-	chip->options |= NAND_USES_DMA | NAND_NO_SUBPAGE_WRITE;
+-	chip->bbt_options = NAND_BBT_USE_FLASH | NAND_BBT_NO_OOB;
++	chip->options |= NAND_USES_DMA | NAND_NO_SUBPAGE_WRITE |
++			 NAND_SKIP_BBTSCAN;
+ 
+ 	/* Set default mode in case dt entry is missing. */
+ 	chip->ecc.engine_type = NAND_ECC_ENGINE_TYPE_ON_HOST;
+@@ -1197,6 +1263,7 @@
+ 		rknand->boot_ecc = ret ? chip->ecc.strength : tmp;
+ 	}
+ 
++	mtd->flags &= ~MTD_WRITEABLE;
+ 	ret = mtd_device_register(mtd, NULL, 0);
+ 	if (ret) {
+ 		dev_err(dev, "MTD parse partition error\n");
+--- orig/r.dts	2026-12-27 18:41:01.759455450 +0800
++++ linux-6.18.71/arch/arm/boot/dts/rockchip/rk3188-radxarock.dts	2026-12-27 18:47:28.943950077 +0800
+@@ -388,3 +388,15 @@
+ &wdt {
+ 	status = "okay";
+ };
++
++&nfc {
++	#address-cells = <1>;
++	#size-cells = <0>;
++	status = "okay";
++
++	nand@0 {
++		reg = <0>;
++		label = "rk-nand";
++		nand-ecc-mode = "hw";
++	};
++};
