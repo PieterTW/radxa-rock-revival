@@ -57,4 +57,4 @@ its normal NAND path or returns an error. The module stays out of this repo; ext
 - Read speed 15.4 MB/s. The log still says `gBootMedia = 4`; that is expected.
 - Writing works too: Alpine was copied to `linuxroot` with `alpine/install-to-nand.sh`, 641 files compared, 0 different.
 - Alpine starts from NAND without the SD card, on the 2018 kernel.
-- Not tested yet: starting from NAND with our kernel.
+- **Our kernel starts Alpine from NAND**, written with `alpine/write-nand-kernel.sh` from the running NAND system. 48 MB written and read back identical.

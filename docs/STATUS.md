@@ -1,5 +1,13 @@
 # Status (2026-12-27)
 
+## Current state (2026-12-27, evening)
+- The board runs Alpine 3.25.1 from its own NAND on our patched 3.0.36 kernel, no SD card needed. See [alpine.md](alpine.md) and [kernel.md](kernel.md).
+- Rescue: the SD card starts its own Alpine, and can read and write NAND after loading the patched module by hand. Restoring a kernel that way is not tested.
+- Both kernels are in `/root/kernels` on the board.
+- Open: Wi-Fi, sound, a start after a full power cut with our kernel, sometimes slow HTTPS (one timeout, one 5 s request), default password.
+
+The sections below describe earlier stages.
+
 **Revived.** The Rock Pro runs Debian 8.11 (Radxa's Rabian 2018-11-02 image) from its internal NAND.
 
 ## Current system
@@ -33,8 +41,3 @@ Over the network, see [scripts/nand-over-ssh](../scripts/nand-over-ssh). USB fla
 
 ## Sources
 Kernel `radxa/linux-rockchip` (`radxa-stable-3.0`, `radxa_rock_pro_linux_hdmi_defconfig`), `radxa/u-boot-rockchip`, `radxa/rockchip-pack-tools`, `radxa/rabian-build`.
-
-## Update, 2026-12-27 evening
-- Alpine 3.25.1 boots from the SD card with our own patched kernel, see [alpine.md](alpine.md) and [kernel.md](kernel.md).
-- The board runs Alpine from NAND without the SD card, still on the 2018 kernel. The SD card is the rescue system.
-- Open: one HTTPS request timed out about 30 seconds after the first NAND start; later ones were fine. NAND can be read from the SD system with a patched module, see [kernel.md](kernel.md). Next: test writing, then start from NAND with our kernel.
