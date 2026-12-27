@@ -36,4 +36,5 @@ Kernel `radxa/linux-rockchip` (`radxa-stable-3.0`, `radxa_rock_pro_linux_hdmi_de
 
 ## Update, 2026-12-27 evening
 - Alpine 3.25.1 boots from the SD card with our own patched kernel, see [alpine.md](alpine.md) and [kernel.md](kernel.md).
-- NAND holds a copy of Alpine with the 2018 kernel, start not tested yet. NAND can be read from the SD system with a patched module, see [kernel.md](kernel.md). Next: test writing, then start from NAND with our kernel.
+- The board runs Alpine from NAND without the SD card, still on the 2018 kernel. The SD card is the rescue system.
+- Open: one HTTPS request timed out about 30 seconds after the first NAND start; later ones were fine. NAND can be read from the SD system with a patched module, see [kernel.md](kernel.md). Next: test writing, then start from NAND with our kernel.
