@@ -23,3 +23,12 @@ Linux 6.18.71 from SD, with writes blocked (`kernel/mainline/nand-read-only-expe
 2. A safe way to use MLC: SLC mode (about 4 GB) with the right page pairing for this chip, then UBI.
 3. A list of the real bad blocks before erasing: the factory marks may have been overwritten by the vendor FTL.
 4. A way to start from it: the old loader only reads Rockchip's own format.
+
+## Better route: Rockchip's own FTL, published under the GPL (found 2026-12-27)
+[`drivers/rk_nand`](https://github.com/rockchip-linux/kernel/tree/develop-6.6/drivers/rk_nand) in Rockchip's kernels 4.4 to 6.6. The FTL is assembly (GPL v2 or later), the glue is C.
+- FTL 5.0.63 (2021). Our closed module is 5.0.18 (2014).
+- Contains the same table entry for our flash (`2c 64 44 4b a9`) and the same 128 scrambler seeds.
+- Needs about 25 functions from the kernel and the glue. The block device part must be ported from 6.6 to 6.18.
+- If it accepts the existing format, NAND keeps its layout, all 8 GB and the current loader. That would also solve starting from NAND.
+- **Unknown:** whether it accepts data written by 5.0.18, and whether it works with the RK3188's older controller. It writes housekeeping data
+  when it starts, so it can't be tested fully read only.
