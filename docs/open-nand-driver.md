@@ -50,4 +50,6 @@ Linux 6.18.71 from SD, with writes blocked (`kernel/mainline/nand-read-only-expe
 - Backup first: whole NAND image on the SD card (`/root/nandbackup`, SHA-256 checked after unpacking).
 - `scripts/nand-write-test/test.sh`: 256 MB file, 2000 small files, overwriting and deleting. All 1335 remaining files correct from flash and after a restart,
   the 653 existing files unchanged, ext4 clean, boot image unchanged, no kernel errors. 256 MB took 43 s (about 6 MB/s, including making the data).
-- Not tested yet: whether the 3.0.36 kernel still reads this NAND, power loss while writing, a nearly full disk, starting 6.18 from NAND.
+- **3.0.36 with the closed module (FTL 5.0.18) starts from this NAND afterwards** (2026-12-28): all 1335 test files correct, 649 of 653 old files the same;
+  the other four are logs, the random seed counter and a temporary script, all changed by the start itself. So both kernels can share the NAND.
+- Not tested yet: power loss while writing, a nearly full disk, starting 6.18 from NAND.
