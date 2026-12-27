@@ -55,4 +55,5 @@ its normal NAND path or returns an error. The module stays out of this repo; ext
 - Both partitions appear, the SD card keeps working, and the board restarts normally afterwards.
 - The boot image read from NAND has the same SHA-256 as Rabian's. Debian's file system check is clean and 288 package files match their checksums.
 - Read speed 15.4 MB/s. The log still says `gBootMedia = 4`; that is expected.
-- Not tested yet: writing to NAND from here, and starting from NAND with our kernel.
+- Writing works too: Alpine was copied to `linuxroot` with `alpine/install-to-nand.sh`, 641 files compared, 0 different.
+- Not tested yet: starting Alpine from NAND, and starting from NAND with our kernel.
