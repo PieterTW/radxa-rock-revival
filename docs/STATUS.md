@@ -4,6 +4,7 @@
 - The board runs Alpine 3.25.1 from its own NAND on our patched 3.0.36 kernel, no SD card needed. See [alpine.md](alpine.md) and [kernel.md](kernel.md).
 - Rescue: the SD card starts its own Alpine, and can read and write NAND after loading the patched module by hand. Restoring a kernel that way is not tested.
 - Both kernels are in `/root/kernels` on the board.
+- Experiment: the SD card now starts Linux 6.18.71, see [mainline.md](mainline.md). Until our 3.0.36 kernel is written back, it is **not** a rescue card.
 - Open: Wi-Fi, sound, a start after a full power cut with our kernel, sometimes slow HTTPS (one timeout, one 5 s request), default password.
 
 The sections below describe earlier stages.
