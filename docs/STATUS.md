@@ -6,7 +6,7 @@
 - Kernel 3.0.36+, built 2018-10-31. Root filesystem 7.3 GB, 1.5 GB used. Ethernet and SSH work.
 - SSH host keys replaced: the image ships with keys shared by every Rabian install.
 - `rtkit-daemon` (audio scheduling) fails to start. Harmless for normal use.
-- HDMI: login screen drawn at 1080p, but no picture until the cable was replugged (output was set to 720p by then). To check after a restart.
+- HDMI works at 1080p, and came up by itself after a restart. The very first time, the cable had to be replugged.
 - Not tested: sound, Wi-Fi, Bluetooth.
 - Debian 8 gets no regular security updates. Don't expose the board to the internet.
 
