@@ -41,3 +41,12 @@ Config `kernel/config-revival`, patch `kernel/patches/0001-*`. Booted from SD: H
   and leaves the kernel unstable (reading `/proc/interrupts` crashes).
 - Idea, not tried: run fully from memory with the SD driver unbound, or patch the module so it always uses NAND mode.
 - Flash ID: `2c 64 44 4b a9 00` (Micron). Believed to be MLC, which fits the UBI limitation; not checked against a datasheet.
+
+## Why the module fails on SD, and a patch (2026-12-27, not yet run)
+Read from the disassembly of `NandInit`:
+1. It starts the NAND (`FTLInit`) the same way for every boot media.
+2. It then reads the boot media the bootloader left in memory. For 4 or 8 it calls `SdmmcInit`, which takes over the SD controller.
+3. If NAND start-up fails, it tries eMMC as well.
+
+`gBootMedia` is not used anywhere else. `scripts/patch_nand_module.py` replaces the two jumps (0x169c8, 0x169d0) with no-ops, so the module takes
+its normal NAND path or returns an error. The module stays out of this repo; extract it from Rabian's `boot.img`.
