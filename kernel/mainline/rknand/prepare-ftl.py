@@ -7,10 +7,12 @@ GATED = ['FlashProgFirstCmd', 'FlashProgSecondCmd', 'FlashProgDpFirstCmd', 'Flas
 gate = '\tmovw\tip, #:lower16:rknand_block_writes\n\tmovt\tip, #:upper16:rknand_block_writes\n\tldr\tip, [ip]\n\tcmp\tip, #0\n\tbxne\tlr\n'
 for f in GATED:
     s, n = re.subn(r'(?m)^(%s:\n\t\.fnstart\n(?:\t@.*\n)*)' % f, lambda m: m[1] + gate, s); assert n == 1, f
-# Keep the flash's write protect pin active: bit 8 of the control register
+# Keep the flash's write protect pin active (bit 8 of the control register low) while writes are blocked
 a = s.index('\nNandcInit:'); b = s.index('.size\tNandcInit', a); body = s[a:b]
 assert body.count('\torr\tr2, r2, #256\n') == 1
-s = s[:a] + body.replace('\torr\tr2, r2, #256\n', '\tbic\tr2, r2, #256\n') + s[b:]
+body = body.replace('\torr\tr2, r2, #256\n', '\tbic\tr2, r2, #256\n')
+store = '\tstr\tr2, [r0]\n'; assert body.count(store) == 1	# ip and the flags are free here
+s = s[:a] + body.replace(store, gate.replace('\tbxne\tlr\n', '\torreq\tr2, r2, #256\n') + store) + s[b:]
 open(sys.argv[2], 'w', newline='\n').write(s)
 # Report every other function that writes a constant command to the flash (offset 2056 of a bank)
 fn, last, seen = None, {}, {}

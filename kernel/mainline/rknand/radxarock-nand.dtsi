@@ -1,0 +1,6 @@
+
+/* Internal NAND through Rockchip's FTL. Not for the mainline rockchip-nand-controller driver. */
+&nfc {
+	compatible = "rockchip,rk-nandc";
+	status = "okay";
+};
