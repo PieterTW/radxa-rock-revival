@@ -46,3 +46,28 @@
 		remote-endpoint = <&rk616_in>;
 	};
 };
+
+/* RK616 core supply: 1.2 V in Radxa's 3.0 board file (act_ldo2, "vdd12"), mainline says 2.5 V */
+&vdd_hdmi {
+	regulator-min-microvolt = <1200000>;
+	regulator-max-microvolt = <1200000>;
+};
+
+/* Rock Pro: LCD_EN (low) and LCD_CS (high) switch the display path on, as in Radxa's 3.0 board file */
+&gpio0 {
+	lcd-en-hog {
+		gpio-hog;
+		gpios = <RK_PB0 GPIO_ACTIVE_HIGH>;
+		output-low;
+		line-name = "lcd-en";
+	};
+};
+
+&gpio2 {
+	lcd-cs-hog {
+		gpio-hog;
+		gpios = <RK_PD6 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "lcd-cs";
+	};
+};

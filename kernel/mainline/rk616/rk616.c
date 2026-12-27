@@ -290,7 +290,7 @@ static void rk616_atomic_enable(struct drm_bridge *bridge, struct drm_atomic_sta
 	regmap_write(p->map, HDMI_VIDEO3, BIT(3));	/* no colour conversion */
 	regmap_write(p->map, HDMI_TIMING_CTL, 0);
 	if (hdmi)
-		rk616_avi(p, connector, m);
+		rk616_avi(p, connector, &crtc_state->mode);	/* unchanged sync flags, needed to find the VIC */
 	regmap_write(p->map, HDMI_PHY_PRE_DIV, 0x0f);
 	regmap_write(p->map, HDMI_PHY_FEEDBACK_DIV, 0x96);
 

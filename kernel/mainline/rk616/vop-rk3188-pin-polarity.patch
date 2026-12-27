@@ -1,0 +1,14 @@
+  Kernel: arch/arm/boot/zImage is ready
+ed41bd085c7a7e2a1278a6b7451a15d4ab2e81d5678c63c36b9b72c3ef03043a  /root/m/zdtb-hdmi3
+--- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
++++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
+@@ -571,7 +571,8 @@
+ };
+ 
+ static const struct vop_output rk3188_output = {
+-	.pin_pol = VOP_REG(RK3188_DSP_CTRL0, 0xf, 4),
++	.pin_pol = VOP_REG(RK3188_DSP_CTRL0, 0x7, 4),
++	.rgb_dclk_pol = VOP_REG(RK3188_DSP_CTRL0, 0x1, 7),
+ };
+ 
+ static const struct vop_common rk3188_common = {
