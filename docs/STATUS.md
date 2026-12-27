@@ -5,9 +5,9 @@
 - Rescue: the SD card starts its own Alpine, and can read and write NAND after loading the patched module by hand. Restoring a kernel that way is not tested.
 - Both kernels are in `/root/kernels` on the board.
 - Experiment: the SD card now starts Linux 6.18.71, see [mainline.md](mainline.md). Until our 3.0.36 kernel is written back, it is **not** a rescue card.
-- On 6.18 (SD card): HDMI works ([hdmi.md](hdmi.md)); NAND can be read with Rockchip's open storage layer, not written yet ([open-nand-driver.md](open-nand-driver.md)).
+- On 6.18 (SD card): HDMI works ([hdmi.md](hdmi.md)); NAND can be read and written with Rockchip's open storage layer ([open-nand-driver.md](open-nand-driver.md)).
 - Starting from NAND after a full power cut works.
-- Open: two unexplained network dropouts on 6.18, Wi-Fi, sound, sometimes slow HTTPS (one timeout, one 5 s request), default password.
+- Open: does 3.0.36 still start from NAND after 6.18 wrote to it, power loss while writing, starting 6.18 from NAND, one unexplained freeze on 6.18, Wi-Fi, sound, sometimes slow HTTPS (one timeout, one 5 s request), default password.
 
 The sections below describe earlier stages.
 

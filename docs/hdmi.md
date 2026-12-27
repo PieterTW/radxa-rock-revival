@@ -20,5 +20,9 @@ Also fixed: the AVI info frame had VIC 0 instead of 16, because the driver built
 
 ## Open
 - Resolutions other than 1080p, unplugging and replugging the cable, sound.
-- The board dropped off the network twice with the hdmi1 kernel, the second time after about 3 hours. Cron was still logging at most 10 minutes before,
-  so a crash is not shown. `/root/netwatch.sh` on the card logs the network state every 20 s to `/root/netwatch.log` (started by hand after each boot).
+- **Fixed: artifacts under load.** The display ran out of memory bandwidth while NAND and CPU were busy; the picture in memory was fine.
+  `rk3188-memory-priority.patch` sets the priorities of the 3.0 kernel (display highest) early at boot. Clean picture under the same load.
+- **Reading registers can freeze the board.** It froze right after reading 0x1012f008 (priority of the unused display controller 0), probably because its clock
+  was off. Don't dump registers of unused blocks on a running system.
+- One freeze or dropout (about 14:50 UTC, hdmi1 kernel) is not explained. The hardware watchdog is on now, and `/root/netwatch.log` records the network state every 20 s.
+- The Ethernet driver logs "restarting stalled EMAC" now and then and recovers.

@@ -41,4 +41,13 @@ Linux 6.18.71 from SD, with writes blocked (`kernel/mainline/nand-read-only-expe
 - **Result:** FTL 5.0.63 accepts the data written by 5.0.18. Same capacity and partitions as under 3.0.36.
 - Boot image SHA-256 matches, ext4 is clean, 439 of 440 program files equal the SD card's copy (the other is the package list, changed on the card). 16.5 MB/s.
 - `FtlMapWritePage error` appears four times at start: its housekeeping writes being blocked. The control register reads 0x200, so write protect (bit 8) is on.
-- Not done: writing, garbage collection, clean shutdown, starting 6.18 from NAND.
+- Next step, writing: see below.
+
+### Writing: works (2026-12-27, 6.18.71-revival-nand2)
+- The driver does nothing until `ro` or `rw` is written to `/sys/bus/platform/drivers/rknand/10500000.nand-controller/mode`. The choice is final until a restart.
+- Only the root partition accepts writes. **Sectors 64-2047 of the FTL rewrite the boot loader**, so the driver refuses everything else.
+- Write cache with flush, garbage collection when idle, and the FTL is closed at shutdown, like in Rockchip's own driver. No discard (TRIM).
+- Backup first: whole NAND image on the SD card (`/root/nandbackup`, SHA-256 checked after unpacking).
+- `scripts/nand-write-test/test.sh`: 256 MB file, 2000 small files, overwriting and deleting. All 1335 remaining files correct from flash and after a restart,
+  the 653 existing files unchanged, ext4 clean, boot image unchanged, no kernel errors. 256 MB took 43 s (about 6 MB/s, including making the data).
+- Not tested yet: whether the 3.0.36 kernel still reads this NAND, power loss while writing, a nearly full disk, starting 6.18 from NAND.
