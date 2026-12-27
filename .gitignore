@@ -1,0 +1,12 @@
+# downloads, images and vendor tools: see docs/downloads.md
+tools/
+# local notes and media
+content/
+*.img
+*.img.xz
+*.zip
+*.exe
+*.dll
+*.bin
+.claude/
+__pycache__/

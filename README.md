@@ -1,0 +1,14 @@
+# Radxa Rock Revival
+
+Bringing a 2014 Radxa Rock Pro (Rockchip RK3188, 2 GB RAM, 8 GB NAND) back to life, with help from an AI coding agent (Claude Code).
+Goal: a clean, as-current-as-practical Linux system running from the board's internal NAND.
+
+- Where things stand: [docs/STATUS.md](docs/STATUS.md)
+- Where the images and tools come from: [docs/downloads.md](docs/downloads.md)
+- Write and verify an SD card on Windows: [scripts/write-sd.ps1](scripts/write-sd.ps1)
+
+Vendor images and tools are not included. Flashing erases the board: read before you run.
+
+## License
+Scripts: [MIT](LICENSE). Documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Any Linux kernel or U-Boot changes keep the license of the original source (GPL).
