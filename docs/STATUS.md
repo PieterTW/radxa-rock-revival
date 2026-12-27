@@ -33,3 +33,7 @@ Over the network, see [scripts/nand-over-ssh](../scripts/nand-over-ssh). USB fla
 
 ## Sources
 Kernel `radxa/linux-rockchip` (`radxa-stable-3.0`, `radxa_rock_pro_linux_hdmi_defconfig`), `radxa/u-boot-rockchip`, `radxa/rockchip-pack-tools`, `radxa/rabian-build`.
+
+## Update, 2026-12-27 evening
+- Alpine 3.25.1 boots from the SD card with our own patched kernel, see [alpine.md](alpine.md) and [kernel.md](kernel.md).
+- NAND still holds Debian 8.11 with the 2018 kernel. Next: test our kernel with NAND.

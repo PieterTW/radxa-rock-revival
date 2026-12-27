@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+# Clock service for kernel 3.0: Alpine's own ntpd script needs ambient capabilities (Linux 4.3),
+# so this one runs busybox ntpd as root.
+name="busybox ntpd (kernel 3.0)"
+command="/usr/sbin/ntpd"
+command_args="-N -p pool.ntp.org -n"
+command_background=true
+pidfile="/run/revival-ntpd.pid"
+
+depend() {
+	need net
+	provide ntp-client
+	use dns
+}
