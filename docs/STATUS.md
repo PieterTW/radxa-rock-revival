@@ -16,10 +16,10 @@
 - Rockchip's `rockusb` driver has no ARM64 version, so a Snapdragon Windows laptop can't use the normal flashing tools.
 - NAND did not show up in the system booted from SD, so flashing NAND from there looks unlikely.
 - Mainline Linux has a driver for this NAND controller family, but the Radxa Rock device tree doesn't enable it. The NAND is probably MLC (not verified), which UBI refuses.
-- So an all-NAND system means Radxa's 3.0.36 kernel, and roughly Debian 8 (from the build scripts; not yet checked in the image).
+- So an all-NAND system means Radxa's 3.0.36 kernel, and roughly Debian 8 (what Radxa's 2018 Rabian image contains).
 
 ## Plan
-1. Inspect the Rabian 2018-11-02 image: confirm board and Debian version.
+1. ~~Inspect the Rabian 2018-11-02 image~~ Done: made for `radxa_rock_pro`, Debian 8 (jessie), internal checksum OK.
 2. Flash it unmodified from the x64 laptop. No backup needed (owner's decision).
 3. Build our own 3.0.36 kernel and replace only the boot partition.
 
