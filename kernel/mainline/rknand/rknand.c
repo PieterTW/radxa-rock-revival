@@ -7,8 +7,10 @@
  * boot with rknand.start=ro or rknand.start=rw on the kernel command line.
  * ro: rknand_block_writes turns the FTL's program and erase commands into
  *     no-ops, and the flash stays write protected.
- * rw: only the root partition accepts writes. Never pass other sectors to
- *     FtlWrite: sectors 64-2047 rewrite the boot loader.
+ * rw: the root partition accepts writes. The boot partition does too after
+ *     echo 1 > /sys/module/rknand/parameters/boot_writable
+ *     Never pass sectors below BOOT_START to FtlWrite: 64-2047 rewrite the
+ *     boot loader.
  * The mode can't change later: after a start with blocked writes the FTL's
  * memory no longer matches the flash.
  */
@@ -46,6 +48,21 @@ static const char * const mode_names[] = { "idle", "ro", "rw", "failed", "closed
 static char *start = "";
 module_param(start, charp, 0444);
 MODULE_PARM_DESC(start, "ro or rw: start the FTL at boot");
+
+static bool boot_writable;
+static struct gendisk *boot_disk;
+
+static int boot_writable_set(const char *val, const struct kernel_param *kp)
+{
+	int ret = param_set_bool(val, kp);
+
+	if (!ret && boot_disk)
+		set_disk_ro(boot_disk, !boot_writable);
+	return ret;
+}
+static const struct kernel_param_ops boot_writable_ops = { .set = boot_writable_set, .get = param_get_bool };
+module_param_cb(boot_writable, &boot_writable_ops, &boot_writable, 0644);
+MODULE_PARM_DESC(boot_writable, "allow writing the kernel to the boot partition");
 
 static struct device *nand_dev;
 static void __iomem *nand_regs;
@@ -121,8 +138,11 @@ static blk_status_t rknand_transfer(struct request *rq, u32 first)
 		}
 		return BLK_STS_OK;
 	case REQ_OP_WRITE:
-		if (mode != READ_WRITE || first != ROOT_START || start < ROOT_START ||
-		    count > RKNAND_MAX_SECTORS)
+		if (mode != READ_WRITE || count > RKNAND_MAX_SECTORS)
+			return BLK_STS_IOERR;
+		if (!(first == ROOT_START && start >= ROOT_START) &&
+		    !(first == BOOT_START && start >= BOOT_START &&
+		      start + count <= ROOT_START && READ_ONCE(boot_writable)))
 			return BLK_STS_IOERR;
 		rq_for_each_segment(bv, rq, iter) {
 			memcpy_from_bvec(p, &bv);
@@ -185,13 +205,13 @@ static int rknand_gc(void *unused)
 static const struct blk_mq_ops rknand_mq_ops = { .queue_rq = rknand_queue_rq };
 static const struct block_device_operations rknand_fops = { .owner = THIS_MODULE };
 
-static int rknand_add(const char *name, u32 start, u32 sectors, bool writable)
+static int rknand_add(const char *name, u32 start, u32 sectors, bool cache, bool writable)
 {
 	struct queue_limits lim = {
 		.logical_block_size = 512,
 		.max_hw_sectors = RKNAND_MAX_SECTORS,
 		.max_segments = RKNAND_MAX_SECTORS,
-		.features = writable ? BLK_FEAT_WRITE_CACHE : 0,
+		.features = cache ? BLK_FEAT_WRITE_CACHE : 0,
 	};
 	struct gendisk *gd = blk_mq_alloc_disk(&nand_tags, &lim, (void *)(unsigned long)start);
 
@@ -202,6 +222,8 @@ static int rknand_add(const char *name, u32 start, u32 sectors, bool writable)
 	strscpy(gd->disk_name, name, sizeof(gd->disk_name));
 	set_capacity(gd, sectors);
 	set_disk_ro(gd, !writable);
+	if (start == BOOT_START)
+		boot_disk = gd;
 	return device_add_disk(nand_dev, gd, NULL);
 }
 
@@ -236,11 +258,11 @@ static int rknand_start(bool writable)
 		}
 	}
 	/* Same layout as the mtdparts= line of the 3.0 kernel */
-	ret = rknand_add("rknand_boot", BOOT_START, ROOT_START - BOOT_START, false);
+	ret = rknand_add("rknand_boot", BOOT_START, ROOT_START - BOOT_START, writable, writable && boot_writable);
 	if (!ret)
-		ret = rknand_add("rknand_root", ROOT_START, cap - ROOT_START, writable);
+		ret = rknand_add("rknand_root", ROOT_START, cap - ROOT_START, writable, writable);
 	if (!ret && !writable)
-		ret = rknand_add("rknand_all", 0, cap, false);
+		ret = rknand_add("rknand_all", 0, cap, false, false);
 	return ret;
 }
 
