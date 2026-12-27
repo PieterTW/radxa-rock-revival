@@ -3,7 +3,8 @@
  * Block device for Rockchip's NAND FTL (rk_ftl_arm_v7.S) on current kernels.
  * Small replacement for drivers/rk_nand/rk_nand_base.c and rk_nand_blk.c.
  *
- * The FTL starts when "ro" or "rw" is written to the device's "mode" file.
+ * The FTL starts when "ro" or "rw" is written to the device's "mode" file, or at
+ * boot with rknand.start=ro or rknand.start=rw on the kernel command line.
  * ro: rknand_block_writes turns the FTL's program and erase commands into
  *     no-ops, and the flash stays write protected.
  * rw: only the root partition accepts writes. Never pass other sectors to
@@ -41,6 +42,10 @@ int rknand_block_writes = 1;
 
 static enum { IDLE, READ_ONLY, READ_WRITE, FAILED, CLOSED } mode;
 static const char * const mode_names[] = { "idle", "ro", "rw", "failed", "closed" };
+
+static char *start = "";
+module_param(start, charp, 0444);
+MODULE_PARM_DESC(start, "ro or rw: start the FTL at boot");
 
 static struct device *nand_dev;
 static void __iomem *nand_regs;
@@ -279,7 +284,14 @@ static int rknand_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 	nand_buf = kmalloc(RKNAND_MAX_SECTORS * 512, GFP_KERNEL);
-	return nand_buf ? 0 : -ENOMEM;
+	if (!nand_buf)
+		return -ENOMEM;
+	if (!strcmp(start, "ro") || !strcmp(start, "rw")) {
+		ret = rknand_start(!strcmp(start, "rw"));
+		if (ret)
+			mode = FAILED;	/* keep the device, so the state can be read */
+	}
+	return 0;
 }
 
 /* Restart or power off: save the FTL's tables, after that nothing may touch the flash */

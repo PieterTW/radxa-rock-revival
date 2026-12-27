@@ -52,4 +52,6 @@ Linux 6.18.71 from SD, with writes blocked (`kernel/mainline/nand-read-only-expe
   the 653 existing files unchanged, ext4 clean, boot image unchanged, no kernel errors. 256 MB took 43 s (about 6 MB/s, including making the data).
 - **3.0.36 with the closed module (FTL 5.0.18) starts from this NAND afterwards** (2026-12-28): all 1335 test files correct, 649 of 653 old files the same;
   the other four are logs, the random seed counter and a temporary script, all changed by the start itself. So both kernels can share the NAND.
-- Not tested yet: power loss while writing, a nearly full disk, starting 6.18 from NAND.
+- **Power cuts while writing: passed 3 of 3** (`power-cut.sh`: files are written one by one, and the last one confirmed is noted on another computer).
+  After pulling the plug at file 473, 989 and 6498 every finished file was right, the 1991 older files unchanged, and ext4 clean after its normal recovery.
+- Not tested yet: a nearly full disk, starting 6.18 from NAND.
