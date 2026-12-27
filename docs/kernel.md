@@ -25,6 +25,14 @@ Built from commit `0be96ed4` with Rabian's config and the same compiler (`4.6.x-
 | 0xC000 | second boot image |
 | 0x10000 | ext4 root partition |
 
+## Patched kernel boots (2026-12-27)
+Config `kernel/config-revival`, patch `kernel/patches/0001-*`. Booted from SD: HDMI, Ethernet and the Wi-Fi module as before, no new errors.
+- Added: Dirty COW fix (CVE-2016-5195), namespaces (UTS, IPC, PID, network), device cgroup, autofs, squashfs, tmpfs xattr/ACL, `/proc/config.gz`.
+- The Dirty COW fix is adapted from upstream and compiled in; it has not been tested against the bug itself.
+- Sizes of 23 kernel structures and 8 `task_struct` offsets are identical to the unpatched build. Encouraging for the NAND module, not proof.
+- **Not tested with NAND.** Not tested: sound, Wi-Fi connection.
+- New kernels can be written to the SD card over SSH while it runs: 8 MiB offset, then read back and reboot.
+
 ## NAND from the SD card: does not work yet (2026-12-27)
 - Rabian's `boot.img` at sector 0x4000 starts Radxa's Ubuntu SD system fine.
 - Its init script only loads the NAND module when `root=` contains `mtd`.

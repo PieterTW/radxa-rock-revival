@@ -1,1 +1,4 @@
 * text=auto eol=lf
+*.patch text eol=lf
+*.sh text eol=lf
+kernel/config-* text eol=lf
