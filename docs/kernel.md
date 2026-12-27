@@ -10,6 +10,12 @@ Goal: patch Radxa's 3.0.36 kernel (`radxa/linux-rockchip`, branch `radxa-stable-
 - Missing in Rabian's config: `autofs4`, network namespaces and others.
 - Test order: SD card first, NAND only when stable.
 
+## Milestone: our own build boots (2026-12-27)
+Built from commit `0be96ed4` with Rabian's config and the same compiler (`4.6.x-google 20120106`), in about 3.5 minutes on an 8-thread laptop. See `kernel/build.sh`.
+- Booted from SD on the Rock Pro: 4 cores, 2 GB RAM, Ethernet, HDMI 1080p, Wi-Fi module loads. Not tested: Wi-Fi connection, sound, NAND.
+- All 78 functions the NAND module imports are exported. Compared with Rabian's kernel, only `bootloader_setup` (display already on at boot) is missing.
+- Pack it with `scripts/pack_boot.py`, which recreates Rabian's own `boot.img` exactly, apart from trailing padding.
+
 ## SD card layout (Radxa Rock Pro images)
 | Sector | Content |
 |---|---|
