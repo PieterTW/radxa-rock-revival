@@ -1,0 +1,11 @@
+# Linux 6.18 from the SD card (experiment, started 2026-12-27)
+Goal: see what a current kernel can do on the Rock Pro. NAND keeps the working system.
+- Linux 6.18.71, `kernel/mainline/build.sh`, 10 minutes on the Dell. Device tree appended to the kernel, command line fixed in the config.
+- Packed with `scripts/pack_boot.py` into the same place on the card (sector 0x4000) as the 3.0.36 kernel. Root is the card's Alpine, partition 2.
+- To get the rescue card back: write our 3.0.36 boot image to the same place.
+- No HDMI. The NAND controller driver is built in, but not switched on in the device tree.
+- Not booted yet.
+
+## Serial console
+UART2 is a separate 4-pin row between the SD slot and the micro-USB port: `3.3 RX TX GND` (from [Radxa's photo](https://wiki.radxa.com/Rock/uart)).
+115200 baud, 3.3 V adapter, cross TX and RX, leave `3.3` unconnected.
