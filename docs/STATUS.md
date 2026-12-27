@@ -12,7 +12,7 @@
 
 ## Hardware
 - RK3188 quad-core, 2 GB RAM, 8 GB NAND. No model name on the PCB; an RK616 HDMI chip in the boot log points to a Rock Pro.
-- With an SD card inserted, the board boots from the card: Radxa's Ubuntu 14.04 SD image works as a rescue system, but NAND was not visible from it.
+- With an SD card inserted, the board boots from the card: Radxa's Ubuntu 14.04 SD image works as a rescue system, but NAND was not visible from it (its kernel probably never loaded the NAND module, see [kernel.md](kernel.md)).
 
 ## How it was installed
 Over the network, see [scripts/nand-over-ssh](../scripts/nand-over-ssh). USB flashing failed:

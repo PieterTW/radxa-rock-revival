@@ -7,6 +7,7 @@ Goal: a clean, as-current-as-practical Linux system running from the board's int
 - Where the images and tools come from: [docs/downloads.md](docs/downloads.md)
 - Write and verify an SD card on Windows: [scripts/write-sd.ps1](scripts/write-sd.ps1)
 - How the board replaced its own system over Ethernet, and why: [docs/nand-over-ssh.md](docs/nand-over-ssh.md) ([scripts](scripts/nand-over-ssh))
+- Plan for our own kernel: [docs/kernel.md](docs/kernel.md)
 - Look inside Rockchip images: [inspect_rk.py](scripts/inspect_rk.py), [extract_rk.py](scripts/extract_rk.py)
 
 Vendor images and tools are not included. Flashing erases the board: read before you run.
