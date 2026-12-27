@@ -6,7 +6,8 @@
 - Kernel 3.0.36+, built 2018-10-31. Root filesystem 7.3 GB, 1.5 GB used. Ethernet and SSH work.
 - SSH host keys replaced: the image ships with keys shared by every Rabian install.
 - `rtkit-daemon` (audio scheduling) fails to start. Harmless for normal use.
-- Not tested since the install: HDMI desktop, sound, Wi-Fi, Bluetooth.
+- HDMI: login screen drawn at 1080p, but no picture until the cable was replugged (output was set to 720p by then). To check after a restart.
+- Not tested: sound, Wi-Fi, Bluetooth.
 - Debian 8 gets no regular security updates. Don't expose the board to the internet.
 
 ## Hardware
@@ -21,12 +22,14 @@ Over the network, see [scripts/nand-over-ssh](../scripts/nand-over-ssh). USB fla
 
 ## Limits
 - Mainline Linux has a driver for this NAND controller family, but the Radxa Rock device tree doesn't enable it. The NAND is probably MLC
-  (not verified), which UBI refuses. So an all-NAND system means Radxa's 3.0.36 kernel and an OS from that era.
+  (not verified), which UBI refuses. So an all-NAND system means Radxa's 3.0.36 kernel.
+- The OS can be much newer than the kernel: programs from Alpine 3.25 and Debian 13 run on it, see [newer-systems.md](newer-systems.md).
 
 ## Next
 1. Change the default password; test HDMI, sound and Wi-Fi.
 2. Point apt at Debian's archive.
-3. Build our own 3.0.36 kernel and replace only the boot partition.
+3. Choose a newer system (Alpine or Debian 13 without systemd) and test booting it.
+4. Build our own 3.0.36 kernel and replace only the boot partition.
 
 ## Sources
 Kernel `radxa/linux-rockchip` (`radxa-stable-3.0`, `radxa_rock_pro_linux_hdmi_defconfig`), `radxa/u-boot-rockchip`, `radxa/rockchip-pack-tools`, `radxa/rabian-build`.
