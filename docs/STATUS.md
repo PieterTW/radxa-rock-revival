@@ -36,4 +36,4 @@ Kernel `radxa/linux-rockchip` (`radxa-stable-3.0`, `radxa_rock_pro_linux_hdmi_de
 
 ## Update, 2026-12-27 evening
 - Alpine 3.25.1 boots from the SD card with our own patched kernel, see [alpine.md](alpine.md) and [kernel.md](kernel.md).
-- NAND still holds Debian 8.11 with the 2018 kernel. Next: test our kernel with NAND.
+- NAND still holds Debian 8.11 with the 2018 kernel. NAND can be read from the SD system with a patched module, see [kernel.md](kernel.md). Next: test writing, then start from NAND with our kernel.
