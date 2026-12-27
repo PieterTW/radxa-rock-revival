@@ -1,0 +1,34 @@
+--- a/arch/arm/mach-rockchip/rockchip.c
++++ b/arch/arm/mach-rockchip/rockchip.c
+@@ -46,8 +46,31 @@
+ 	timer_probe();
+ }
+ 
++/*
++ * Memory priorities of the RK3188, as in Rockchip's 3.0 kernel. Without them
++ * the display runs out of data when the CPU or a DMA is busy. Done here, while
++ * the clocks are still on: access to a block without a clock hangs the chip.
++ */
++static void __init rk3188_qos_init(void)
++{
++	void __iomem *bus = ioremap(0x10128000, 0x8000);
++
++	if (!bus)
++		return;
++	writel(0x0, bus + 0x0088);	/* CPU0 */
++	writel(0x0, bus + 0x0108);	/* DMA controller */
++	writel(0x0, bus + 0x0188);	/* CPU1 read */
++	writel(0x0, bus + 0x0388);	/* CPU1 write */
++	writel(0xa, bus + 0x4008);	/* peripherals, Ethernet: 2 of 3 */
++	writel(0xf, bus + 0x7188);	/* display controller 1: highest */
++	writel(0x3f, bus + 0x0014);	/* memory scheduler read latency */
++	iounmap(bus);
++}
++
+ static void __init rockchip_dt_init(void)
+ {
++	if (of_machine_is_compatible("rockchip,rk3188"))
++		rk3188_qos_init();
+ 	rockchip_suspend_init();
+ }
+ 
