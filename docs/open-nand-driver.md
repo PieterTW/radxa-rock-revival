@@ -33,8 +33,12 @@ Linux 6.18.71 from SD, with writes blocked (`kernel/mainline/nand-read-only-expe
 - **Unknown:** whether it accepts data written by 5.0.18, and whether it works with the RK3188's older controller. It writes housekeeping data
   when it starts, so it can't be tested fully read only.
 
-### Port to 6.18, read only (built, not yet run)
+### Port to 6.18, read only: works (2026-12-27)
 `kernel/mainline/rknand/`: a small block driver plus `prepare-ftl.py`, which edits Rockchip's `rk_ftl_arm_v7.S` (develop-6.1).
 - The earlier note that it can't be tested read only was wrong: all program and erase commands go through six small functions. The script makes them
   return at once, and the flash's write protect stays on. No request to write is accepted by the block device either.
 - The FTL polls the hardware, so no interrupt code is needed. Device tree: `&nfc` with `compatible = "rockchip,rk-nandc"`.
+- **Result:** FTL 5.0.63 accepts the data written by 5.0.18. Same capacity and partitions as under 3.0.36.
+- Boot image SHA-256 matches, ext4 is clean, 439 of 440 program files equal the SD card's copy (the other is the package list, changed on the card). 16.5 MB/s.
+- `FtlMapWritePage error` appears four times at start: its housekeeping writes being blocked. The control register reads 0x200, so write protect (bit 8) is on.
+- Not done: writing, garbage collection, clean shutdown, starting 6.18 from NAND.
