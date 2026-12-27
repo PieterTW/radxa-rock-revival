@@ -1,13 +1,14 @@
-# Status (2026-12-27)
+# Status (2026-12-28)
 
-## Current state (2026-12-27, evening)
-- The board runs Alpine 3.25.1 from its own NAND on our patched 3.0.36 kernel, no SD card needed. See [alpine.md](alpine.md) and [kernel.md](kernel.md).
-- Rescue: the SD card starts its own Alpine, and can read and write NAND after loading the patched module by hand. Restoring a kernel that way is not tested.
-- Both kernels are in `/root/kernels` on the board.
-- Experiment: the SD card now starts Linux 6.18.71, see [mainline.md](mainline.md). Until our 3.0.36 kernel is written back, it is **not** a rescue card.
-- On 6.18 (SD card): HDMI works ([hdmi.md](hdmi.md)); NAND can be read and written with Rockchip's open storage layer ([open-nand-driver.md](open-nand-driver.md)).
-- Starting from NAND after a full power cut works.
-- Open: starting 6.18 from NAND, one unexplained freeze on 6.18, Wi-Fi, sound, sometimes slow HTTPS (one timeout, one 5 s request), default password.
+## Current state
+**The board runs Linux 6.18.71 and Alpine 3.25.1 from its own NAND, no SD card needed.**
+- Works: Ethernet, SSH, HDMI (1080p text console), NAND reading and writing, clean restarts, start after a power cut, hardware watchdog (started; a freeze was not simulated).
+- About 50 MB of memory in use. 6.9 GB free.
+- How: [mainline.md](mainline.md), [hdmi.md](hdmi.md), [open-nand-driver.md](open-nand-driver.md). Build: `kernel/mainline/build.sh`.
+- Kernels are in `/root/kernels` on the board. Install one with `write-nand-kernel.sh <new> <sha256> <current> <sha256>`: it verifies, and puts the current one back if that fails.
+- Rescue: the SD card starts the same 6.18 kernel with the NAND's system, so it helps against a bad kernel in NAND, **not** against a damaged system in NAND.
+  It also holds a verified image of the whole NAND from before the first write (`/root/nandbackup` on its second partition). Restoring that is not tested.
+- Open: default password, sound, Wi-Fi, other HDMI modes, a nearly full disk, one unexplained freeze or network dropout with an early 6.18 kernel.
 
 The sections below describe earlier stages.
 

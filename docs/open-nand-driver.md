@@ -54,4 +54,6 @@ Linux 6.18.71 from SD, with writes blocked (`kernel/mainline/nand-read-only-expe
   the other four are logs, the random seed counter and a temporary script, all changed by the start itself. So both kernels can share the NAND.
 - **Power cuts while writing: passed 3 of 3** (`power-cut.sh`: files are written one by one, and the last one confirmed is noted on another computer).
   After pulling the plug at file 473, 989 and 6498 every finished file was right, the 1991 older files unchanged, and ext4 clean after its normal recovery.
-- Not tested yet: a nearly full disk, starting 6.18 from NAND.
+- **6.18 starts from the NAND, without SD card (2026-12-28).** Kernel command line: `root=/dev/rknand_root rknand.start=rw`. Rockchip's old loader reads the
+  boot partition that 6.18 wrote. That partition is locked, except after `echo 1 > /sys/module/rknand/parameters/boot_writable`.
+- Not tested yet: a nearly full disk, long-term use.
