@@ -1,6 +1,8 @@
 # Replace the NAND root filesystem over SSH
 
 Used on 2026-12-27 on a Rock Pro, when USB flashing failed. It runs a small system from memory, then overwrites NAND.
+
+Background and reasoning: [docs/nand-over-ssh.md](../../docs/nand-over-ssh.md).
 **This erases the board. A power cut during the write can leave it unbootable.** Sizes and checksums are hard-coded for
 the Rabian 2018-11-02 Rock Pro image; change them for anything else.
 
