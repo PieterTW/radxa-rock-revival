@@ -19,4 +19,11 @@ Goal: patch Radxa's 3.0.36 kernel (`radxa/linux-rockchip`, branch `radxa-stable-
 | 0xC000 | second boot image |
 | 0x10000 | ext4 root partition |
 
-Test pending: Radxa's Ubuntu SD image with Rabian's `boot.img` at sector 0x4000, to see if NAND is visible when booting from SD.
+## NAND from the SD card: does not work yet (2026-12-27)
+- Rabian's `boot.img` at sector 0x4000 starts Radxa's Ubuntu SD system fine.
+- Its init script only loads the NAND module when `root=` contains `mtd`.
+- **Don't load the module by hand on a system running from SD.** It finds the flash and its FTL starts (5.0.18), but it sees `gBootMedia = 4` (1 when
+  booted from NAND), treats the SD card as boot media and tries to take over the SD controller in use. It fails with "No such device or address"
+  and leaves the kernel unstable (reading `/proc/interrupts` crashes).
+- Idea, not tried: run fully from memory with the SD driver unbound, or patch the module so it always uses NAND mode.
+- Flash ID: `2c 64 44 4b a9 00` (Micron). Believed to be MLC, which fits the UBI limitation; not checked against a datasheet.
