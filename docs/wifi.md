@@ -19,8 +19,10 @@ Only the key derived from the password is stored, readable by root. That key sti
 - Phone hotspot (WPA2, channel 7): connects, no packet loss, internet works, reconnects by itself about 8 s into start-up.
 - Not tested: falling back to Wi-Fi when the cable is unplugged, speed, long use.
 
-## Open: one Wi-Fi extender
-The board joins a WPA/WPA2 mixed-mode (TKIP group key) extender, but the login does not complete. The extender sends its join reply 2 to 7 times
-(the hotspot: once) and often starts the login seconds late or not at all, whatever the password. No clear change with: 802.11n off, WPA1/TKIP,
-short slot, the vendor driver's response rates, SIFS and Bluetooth coexistence values, crystal trim, lower transmit power.
-Whether the password was right is not known.
+## The Wi-Fi extender
+A WPA/WPA2 mixed-mode (TKIP group key) extender refused the login for a while, then accepted it right after the password was entered once more.
+Since then: connected both times, also by itself about 20 s into a restart, no packet loss to the router. The likely cause is a mistyped
+password: the program can't tell that apart from a bad connection. Not proven, because the extender also answers oddly. It sends its join
+reply 2 to 7 times (the hotspot: usually once) and often starts the login seconds late, whatever the password.
+Changing the chip's settings made no clear difference: 802.11n off, WPA1/TKIP, short slot, the vendor driver's response rates, SIFS and
+Bluetooth coexistence values, crystal trim, lower transmit power.
