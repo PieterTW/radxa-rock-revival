@@ -1,0 +1,31 @@
+# The first stage: Debian 8 and Linux 3.0 (2026-12-27)
+
+Replaced the same day and the next by our own kernels and Alpine, see [STATUS.md](STATUS.md). Kept because it explains how the board came back to life.
+
+**Revived.** The Rock Pro runs Debian 8.11 (Radxa's Rabian 2018-11-02 image) from its internal NAND.
+
+## The system then
+- Kernel 3.0.36+, built 2018-10-31. Root filesystem 7.3 GB, 1.5 GB used. Ethernet and SSH work.
+- SSH host keys replaced: the image ships with keys shared by every Rabian install.
+- `rtkit-daemon` (audio scheduling) fails to start. Harmless for normal use.
+- HDMI works at 1080p, and came up by itself after a restart. The very first time, the cable had to be replugged.
+- Not tested: sound, Wi-Fi, Bluetooth.
+- Debian 8 gets no regular security updates. Don't expose the board to the internet.
+
+## Hardware
+- RK3188 quad-core, 2 GB RAM, 8 GB NAND. No model name on the PCB; an RK616 HDMI chip in the boot log points to a Rock Pro.
+- With an SD card inserted, the board boots from the card: Radxa's Ubuntu 14.04 SD image works as a rescue system, but NAND was not visible from it (see [kernel.md](kernel.md)).
+
+## How it was installed
+Over the network, see [scripts/nand-over-ssh](../scripts/nand-over-ssh). USB flashing failed:
+- Rockchip's USB driver has no ARM64 version, so a Snapdragon Windows laptop is out.
+- On an x64 Windows laptop, AndroidTool 2.3 found the board in loader mode, but every command failed ("Test Device Fail",
+  Windows error 6), with driver 5.12 and 4.8. Cause unknown.
+
+## Limits
+- Mainline Linux has a driver for this NAND controller family, but the Radxa Rock device tree doesn't enable it. The NAND is probably MLC
+  (not verified), which UBI refuses. So an all-NAND system means Radxa's 3.0.36 kernel.
+- The OS can be much newer than the kernel: programs from Alpine 3.25 and Debian 13 run on it, see [newer-systems.md](newer-systems.md).
+
+## Sources
+Kernel `radxa/linux-rockchip` (`radxa-stable-3.0`, `radxa_rock_pro_linux_hdmi_defconfig`), `radxa/u-boot-rockchip`, `radxa/rockchip-pack-tools`, `radxa/rabian-build`.

@@ -17,7 +17,7 @@ Only the key derived from the password is stored, readable by root. That key sti
 
 ## Tested
 - Phone hotspot (WPA2, channel 7): connects, no packet loss, internet works, reconnects by itself about 8 s into start-up.
-- Cable unplugged while running: switches to Wi-Fi by itself, no loss. Not tested: starting without the cable, speed, long use.
+- Cable unplugged while running: switches to Wi-Fi by itself, no loss. Starting without the cable works too. Not tested: speed.
 
 ## The Wi-Fi extender
 A WPA/WPA2 mixed-mode (TKIP group key) extender refused the login for a while, then accepted it right after the password was entered once more.
@@ -26,3 +26,8 @@ password: the program can't tell that apart from a bad connection. Not proven, b
 reply 2 to 7 times (the hotspot: usually once) and often starts the login seconds late, whatever the password.
 Changing the chip's settings made no clear difference: 802.11n off, WPA1/TKIP, short slot, the vendor driver's response rates, SIFS and
 Bluetooth coexistence values, crystal trim, lower transmit power.
+
+**Later the same day it stopped receiving**, 19 minutes after a restart, without any message in the system log.
+Everything the board sent arrived, the answers did not come back: 96% loss, later 100%. The link still counted as "connected", so nothing
+restarted it. Reconnecting, turning the interface off and on, a restart and cutting the board's power did not help; the cable worked all the
+time. The extender itself (on for about a year) has not been restarted yet, so whether it or the driver is to blame is open.

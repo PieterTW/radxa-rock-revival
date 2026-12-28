@@ -13,41 +13,16 @@
 - SSH on the NAND system: keys only (`DROPBEAR_OPTS="-w -s"`), no root login. The SD card's own system still allows password login.
 - Wi-Fi: works and reconnects by itself after a restart, see [wifi.md](wifi.md). With the cable unplugged it switches to Wi-Fi by itself (15 of 15 pings, HTTPS works).
 - In its enclosure: passed a 17-minute load, power and Wi-Fi test, see [health.md](health.md). The chip has no temperature sensor.
-- Docker works (kernel `-revival-docker1`). First job: home network monitor in a container, deployed by a Gitea runner on the board; Portainer agent on port 9001
-- Open: sound, other HDMI modes, a nearly full disk, one unexplained freeze or network dropout with an early 6.18 kernel. Power cuts were tested on 6.18, not on 7.4.
+- Docker works, see [docker.md](docker.md). Installed kernel: `7.4.0-revival-docker1`.
 
-The sections below describe earlier stages.
+## Open
+- **Reproducible build:** `kernel/mainline/build.sh` has not been run from a completely fresh kernel source since Wi-Fi and Docker were added.
+- **Wi-Fi:** stopped receiving with one extender, while still showing "connected", see [wifi.md](wifi.md). Nothing notices or repairs that yet.
+- **Watchdog:** on, but a real freeze was never simulated.
+- **Power cuts:** tested on 6.18, not on 7.4.
+- **Restoring:** the NAND image on the SD card was never restored as a test.
+- **Crash traces:** errors are lost when the power is cut.
+- **Not set up:** Bluetooth, sound, graphics and video acceleration, infrared, other HDMI modes.
+- One freeze or network dropout with an early 6.18 kernel was never explained.
 
-**Revived.** The Rock Pro runs Debian 8.11 (Radxa's Rabian 2018-11-02 image) from its internal NAND.
-
-## Current system
-- Kernel 3.0.36+, built 2018-10-31. Root filesystem 7.3 GB, 1.5 GB used. Ethernet and SSH work.
-- SSH host keys replaced: the image ships with keys shared by every Rabian install.
-- `rtkit-daemon` (audio scheduling) fails to start. Harmless for normal use.
-- HDMI works at 1080p, and came up by itself after a restart. The very first time, the cable had to be replugged.
-- Not tested: sound, Wi-Fi, Bluetooth.
-- Debian 8 gets no regular security updates. Don't expose the board to the internet.
-
-## Hardware
-- RK3188 quad-core, 2 GB RAM, 8 GB NAND. No model name on the PCB; an RK616 HDMI chip in the boot log points to a Rock Pro.
-- With an SD card inserted, the board boots from the card: Radxa's Ubuntu 14.04 SD image works as a rescue system, but NAND was not visible from it (see [kernel.md](kernel.md)).
-
-## How it was installed
-Over the network, see [scripts/nand-over-ssh](../scripts/nand-over-ssh). USB flashing failed:
-- Rockchip's USB driver has no ARM64 version, so a Snapdragon Windows laptop is out.
-- On an x64 Windows laptop, AndroidTool 2.3 found the board in loader mode, but every command failed ("Test Device Fail",
-  Windows error 6), with driver 5.12 and 4.8. Cause unknown.
-
-## Limits
-- Mainline Linux has a driver for this NAND controller family, but the Radxa Rock device tree doesn't enable it. The NAND is probably MLC
-  (not verified), which UBI refuses. So an all-NAND system means Radxa's 3.0.36 kernel.
-- The OS can be much newer than the kernel: programs from Alpine 3.25 and Debian 13 run on it, see [newer-systems.md](newer-systems.md).
-
-## Next
-1. Change the default password; test HDMI, sound and Wi-Fi.
-2. Point apt at Debian's archive.
-3. Choose a newer system (Alpine or Debian 13 without systemd) and test booting it.
-4. Build our own 3.0.36 kernel and replace only the boot partition.
-
-## Sources
-Kernel `radxa/linux-rockchip` (`radxa-stable-3.0`, `radxa_rock_pro_linux_hdmi_defconfig`), `radxa/u-boot-rockchip`, `radxa/rockchip-pack-tools`, `radxa/rabian-build`.
+How it got here: [history.md](history.md).
