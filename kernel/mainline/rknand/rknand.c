@@ -90,6 +90,7 @@ void rknand_device_lock(void);
 void rknand_device_unlock(void);
 int rknand_sys_storage_init(void);
 void rknand_usleep_range(unsigned long min, unsigned long max);
+unsigned int rknand_jiffies_to_msecs(unsigned long j);
 
 void *ftl_malloc(int size) { return kmalloc(size, GFP_KERNEL); }
 void ftl_free(void *buf) { kfree(buf); }
@@ -117,6 +118,7 @@ void rknand_device_lock(void) { mutex_lock(&nand_lock); }
 void rknand_device_unlock(void) { mutex_unlock(&nand_lock); }
 int rknand_sys_storage_init(void) { return 0; }
 void rknand_usleep_range(unsigned long min, unsigned long max) { usleep_range(min, max); }
+unsigned int rknand_jiffies_to_msecs(unsigned long j) { return jiffies_to_msecs(j); }
 
 static blk_status_t rknand_transfer(struct request *rq, u32 first)
 {

@@ -16,6 +16,7 @@
 #include <linux/mutex.h>
 #include <linux/of.h>
 #include <linux/regmap.h>
+#include <linux/version.h>
 
 #include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
@@ -23,6 +24,13 @@
 #include <drm/drm_bridge.h>
 #include <drm/drm_connector.h>
 #include <drm/drm_edid.h>
+
+/* Renamed between 6.18 and 7.4; the versions in between were not checked */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 0, 0)
+#define drm_atomic_state drm_atomic_commit
+#define atomic_reset atomic_create_state
+#define drm_atomic_helper_bridge_reset drm_atomic_helper_bridge_create_state
+#endif
 
 /* Registers with a write mask in the upper half */
 #define HIWORD(mask, val)	(((mask) << 16) | (val))
