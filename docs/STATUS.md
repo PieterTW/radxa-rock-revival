@@ -10,7 +10,8 @@
 - Rescue: the SD card has its own Alpine and a 7.4 kernel that leaves the NAND alone until told otherwise. Start the NAND with `echo rw > .../mode`
   ([open-nand-driver.md](open-nand-driver.md)), then put back a kernel with `write-nand-kernel.sh`; its `/root/kernels` has all kernels.
   The card also holds a verified image of the whole NAND from before the first write (`/root/nandbackup`). Restoring that is not tested.
-- Open: default password, sound, Wi-Fi, other HDMI modes, a nearly full disk, one unexplained freeze or network dropout with an early 6.18 kernel. Power cuts were tested on 6.18, not on 7.4.
+- SSH on the NAND system: keys only (`DROPBEAR_OPTS="-w -s"`), no root login. The SD card's own system still allows password login.
+- Open: default password (keyboard login and `doas`), sound, Wi-Fi, other HDMI modes, a nearly full disk, one unexplained freeze or network dropout with an early 6.18 kernel. Power cuts were tested on 6.18, not on 7.4.
 
 The sections below describe earlier stages.
 
