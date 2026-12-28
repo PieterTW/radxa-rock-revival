@@ -17,7 +17,7 @@ Only the key derived from the password is stored, readable by root. That key sti
 
 ## Tested
 - Phone hotspot (WPA2, channel 7): connects, no packet loss, internet works, reconnects by itself about 8 s into start-up.
-- Not tested: falling back to Wi-Fi when the cable is unplugged, speed, long use.
+- Cable unplugged while running: switches to Wi-Fi by itself, no loss. Not tested: starting without the cable, speed, long use.
 
 ## The Wi-Fi extender
 A WPA/WPA2 mixed-mode (TKIP group key) extender refused the login for a while, then accepted it right after the password was entered once more.
