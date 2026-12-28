@@ -16,7 +16,6 @@
 - Docker works, see [docker.md](docker.md). Installed kernel: `7.4.0-revival-docker1`.
 
 ## Open
-- **Reproducible build:** `kernel/mainline/build.sh` has not been run from a completely fresh kernel source since Wi-Fi and Docker were added.
 - **Wi-Fi:** stopped receiving with one extender, while still showing "connected", see [wifi.md](wifi.md). Nothing notices or repairs that yet.
 - **Watchdog:** on, but a real freeze was never simulated.
 - **Power cuts:** tested on 6.18, not on 7.4.

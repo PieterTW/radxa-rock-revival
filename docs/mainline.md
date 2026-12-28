@@ -21,3 +21,13 @@ UART2 is a separate 4-pin row between the SD slot and the micro-USB port: `3.3 R
   The sources now build on both 6.18 and 7.4.
 - Works: start, Ethernet, HDMI (login prompt seen on the monitor), watchdog service. The NAND write test passed, also after a restart.
 - Installed on NAND the same day (7.4.0-revival-nand1); starts without SD card.
+
+## Rebuilt from nothing (2026-12-28)
+An empty folder, this repository, and fresh downloads of Linux 7.4 (checksum verified), Rockchip's NAND code and the Wi-Fi firmware:
+
+    curl -fO https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz && tar xf linux-7.4.tar.xz
+    curl -fo ftl.S https://raw.githubusercontent.com/rockchip-linux/kernel/develop-6.1/drivers/rk_nand/rk_ftl_arm_v7.S
+    bash kernel/mainline/build.sh linux-7.4 ftl.S
+
+It took 15.5 minutes on 8 cores (Debian 13, gcc 14.2). Compared with the kernel running on the board: the same settings apart from the
+version name, an identical device tree, no code differences, and an image of exactly the same size. This rebuilt image itself was not started on the board.
