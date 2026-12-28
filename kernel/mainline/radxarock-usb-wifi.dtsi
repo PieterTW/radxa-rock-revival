@@ -1,0 +1,10 @@
+
+/*
+ * Host port: internal hub with the RTL8723AU Wi-Fi/Bluetooth chip and the USB sockets. With the generic "snps,dwc2"
+ * settings the port goes to sleep before the hub connects and never wakes up; the Rockchip ones switch that off.
+ */
+&usb_host {
+	compatible = "rockchip,rk3066-usb", "snps,dwc2";
+	resets = <&cru SRST_USBOTG1>, <&cru SRST_OTGC1>;
+	reset-names = "dwc2", "dwc2-ecc";
+};

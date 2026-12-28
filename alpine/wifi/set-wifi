@@ -1,0 +1,23 @@
+#!/bin/sh
+# Connect the board to a Wi-Fi network, now and at every start. Usage (as root): set-wifi "network name"
+# Asks for the password; only the key derived from it is stored, readable by root only.
+[ "$(id -u)" = 0 ] && [ -n "$1" ] || { echo "Usage (as root): set-wifi \"network name\""; exit 1; }
+conf=/etc/wpa_supplicant/wpa_supplicant.conf
+umask 077
+trap 'stty echo 2>/dev/null; rm -f $conf.new' EXIT
+trap 'exit 1' INT TERM
+printf 'Password for "%s" (not shown while you type): ' "$1"
+stty -echo; IFS= read -r pw; stty echo; echo
+net=$(printf '%s\n' "$pw" | wpa_passphrase "$1" 2>/dev/null | grep -v '#'); pw=
+echo "$net" | grep -q '^[[:space:]]*psk=[0-9a-f]\{64\}$' || { echo "Not saved: a Wi-Fi password has 8 to 63 characters."; exit 1; }
+{ echo "ctrl_interface=/var/run/wpa_supplicant"; echo "$net"; } > $conf.new && mv $conf.new $conf || exit 1
+rc-update -q add wpa_supplicant boot
+rc-service -q wpa_supplicant restart
+ifdown wlan0 2>/dev/null; ifup wlan0 >/dev/null 2>&1 &
+i=0
+while [ $i -lt 30 ]; do
+	ip=$(ip -4 -o addr show wlan0 | awk '{print $4}')
+	wpa_cli -i wlan0 status 2>/dev/null | grep -q wpa_state=COMPLETED && [ -n "$ip" ] && { echo "Connected. Wi-Fi address: ${ip%/*}"; exit 0; }
+	i=$((i+1)); sleep 1
+done
+echo "Saved, but not connected after 30 seconds. Check the name and the password, then run this again."; exit 1

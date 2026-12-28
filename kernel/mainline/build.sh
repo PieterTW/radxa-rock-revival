@@ -10,10 +10,10 @@ D=arch/arm/boot/dts/rockchip/rk3188-radxarock.dts
 grep -q local-mac-address $D || sed -i '0,/^&emac {/s//\&emac {\n\tlocal-mac-address = [de ad de ad be ef];/' $D
 # Our drivers, patches and device tree parts, once
 if [ ! -d drivers/block/rknand ]; then
-	for p in "$here"/rk616/*.patch "$here"/rk3188-memory-priority.patch; do patch -p1 --forward < "$p"; done
+	for p in "$here"/rk616/*.patch "$here"/rk3188-memory-priority.patch "$here"/dwc2-host-only-reset-delay.patch; do patch -p1 --forward < "$p"; done
 	cp "$here/rk616/rk616.c" drivers/gpu/drm/bridge/
 	echo 'obj-$(CONFIG_ROCKCHIP_RGB) += rk616.o' >> drivers/gpu/drm/bridge/Makefile
-	cat "$here/rk616/radxarock-hdmi.dtsi" "$here/rknand/radxarock-nand.dtsi" >> $D
+	cat "$here/rk616/radxarock-hdmi.dtsi" "$here/rknand/radxarock-nand.dtsi" "$here/radxarock-usb-wifi.dtsi" >> $D
 	mkdir drivers/block/rknand
 	cp "$here"/rknand/{rknand.c,Makefile} drivers/block/rknand/
 	python3 "$here/rknand/prepare-ftl.py" "$ftl" drivers/block/rknand/rk_ftl.S > /dev/null
@@ -27,6 +27,13 @@ printf 'CONFIG_MODULES=n\nCONFIG_SOUND=n\nCONFIG_MEDIA_SUPPORT=n\n' >> .config
 cat "$here/revival.config" >> .config; make -s olddefconfig
 grep -E '^CONFIG_[A-Z0-9_]+=' "$here/revival.config" | while read -r l; do grep -qxF "$l" .config || echo "NOT SET: $l"; done
 [ "$3" = config ] && exit 0
+# Wi-Fi firmware and radio rules, built in because the driver starts before NAND is mounted
+F=https://git.kernel.org/pub/scm/linux/kernel/git
+mkdir -p fw/rtlwifi
+for f in rtl8723aufw_A.bin rtl8723aufw_B.bin rtl8723aufw_B_NoBT.bin; do
+	[ -s fw/rtlwifi/$f ] || curl -sfo fw/rtlwifi/$f $F/firmware/linux-firmware.git/plain/rtlwifi/$f
+done
+for f in regulatory.db regulatory.db.p7s; do [ -s fw/$f ] || curl -sfo fw/$f $F/wens/wireless-regdb.git/plain/$f; done
 make -j"$(nproc)" zImage rockchip/rk3188-radxarock.dtb
 cat arch/arm/boot/zImage arch/arm/boot/dts/rockchip/rk3188-radxarock.dtb > zImage-dtb
 size vmlinux | tail -1; ls -l zImage-dtb; sha256sum zImage-dtb; cat include/config/kernel.release

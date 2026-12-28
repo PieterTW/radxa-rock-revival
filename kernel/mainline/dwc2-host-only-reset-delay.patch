@@ -1,0 +1,23 @@
+usb: dwc2: wait after every reset of a host-only controller
+
+The host port of the RK3188 (0x101c0000) needs about 50 ms after a core reset before it is really back in host
+mode. dwc2_force_dr_mode() waits for that, but the reset in dwc2_hs_phy_init() that follows does not, so the port
+connects and drops forever: "usb usb2-port1: connect-debounce failed". Seen on the Radxa Rock Pro with Linux 7.4.
+
+--- a/drivers/usb/dwc2/core.c
++++ b/drivers/usb/dwc2/core.c
+@@ -475,6 +475,14 @@
+ 	if (wait_for_host_mode && !skip_wait)
+ 		dwc2_wait_for_mode(hsotg, true);
+ 
++	/*
++	 * Host-only controllers (RK3188 host port) have no IDDIG filter to
++	 * wait for, but also need time after a reset to return to host mode.
++	 */
++	if (!skip_wait && hsotg->dr_mode == USB_DR_MODE_HOST &&
++	    !dwc2_hw_is_otg(hsotg))
++		msleep(50);
++
+ 	return 0;
+ }
+ 
