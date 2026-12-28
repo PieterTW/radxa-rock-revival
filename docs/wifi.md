@@ -30,4 +30,5 @@ Bluetooth coexistence values, crystal trim, lower transmit power.
 **Later the same day it stopped receiving**, 19 minutes after a restart, without any message in the system log.
 Everything the board sent arrived, the answers did not come back: 96% loss, later 100%. The link still counted as "connected", so nothing
 restarted it. Reconnecting, turning the interface off and on, a restart and cutting the board's power did not help; the cable worked all the
-time. The extender itself (on for about a year) has not been restarted yet, so whether it or the driver is to blame is open.
+time. **Restarting the extender (on for about a year) cured it:** 80 of 80 pings, and the board had rejoined by itself.
+Since then `wifi-check` notices such a failure, see [recovery.md](recovery.md).

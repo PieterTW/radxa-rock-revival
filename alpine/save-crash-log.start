@@ -1,0 +1,12 @@
+#!/bin/sh
+# /etc/local.d: after a crash or freeze, keep the last kernel messages in /var/log/crash (newest 10). They survive a
+# restart in memory, not a power cut. Needs the ramoops memory from kernel/mainline/radxarock-crash-log.dtsi.
+P=/sys/fs/pstore; mountpoint -q $P || mount -t pstore pstore $P || exit 0
+ls $P/*ramoops* > /dev/null 2>&1 || exit 0
+# A normal restart also leaves messages, but these end with "Restarting system" or "Power down"
+if ls $P/dmesg-ramoops* > /dev/null 2>&1 || ! tail -n 5 $P/console-ramoops* 2>/dev/null | grep -qE 'reboot: (Restarting system|Power down)'; then
+	D=/var/log/crash/$(date +%Y%m%d-%H%M%S)-$(cut -c1-4 /proc/sys/kernel/random/boot_id); mkdir -p "$D"; cp $P/*ramoops* "$D"/; sync
+	logger -t crash "the previous run ended badly, its last messages are in $D"
+	ls -d /var/log/crash/* | head -n -10 | xargs -r rm -r
+fi
+rm -f $P/*ramoops*

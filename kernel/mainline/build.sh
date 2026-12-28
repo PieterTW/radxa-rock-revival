@@ -13,7 +13,8 @@ if [ ! -d drivers/block/rknand ]; then
 	for p in "$here"/rk616/*.patch "$here"/rk3188-memory-priority.patch "$here"/dwc2-host-only-reset-delay.patch; do patch -p1 --forward < "$p"; done
 	cp "$here/rk616/rk616.c" drivers/gpu/drm/bridge/
 	echo 'obj-$(CONFIG_ROCKCHIP_RGB) += rk616.o' >> drivers/gpu/drm/bridge/Makefile
-	cat "$here/rk616/radxarock-hdmi.dtsi" "$here/rknand/radxarock-nand.dtsi" "$here/radxarock-usb-wifi.dtsi" >> $D
+	cat "$here/rk616/radxarock-hdmi.dtsi" "$here/rknand/radxarock-nand.dtsi" "$here/radxarock-usb-wifi.dtsi" \
+		"$here/radxarock-crash-log.dtsi" >> $D
 	mkdir drivers/block/rknand
 	cp "$here"/rknand/{rknand.c,Makefile} drivers/block/rknand/
 	python3 "$here/rknand/prepare-ftl.py" "$ftl" drivers/block/rknand/rk_ftl.S > /dev/null

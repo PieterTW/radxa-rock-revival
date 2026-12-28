@@ -1,0 +1,20 @@
+
+/*
+ * 1 MB of memory that Linux leaves alone, for the last kernel messages. It survives a restart (not a power cut);
+ * after the next start they are in /sys/fs/pstore.
+ */
+/ {
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		ramoops@6ff00000 {
+			compatible = "ramoops";
+			reg = <0x6ff00000 0x100000>;
+			record-size = <0x20000>;
+			console-size = <0x40000>;
+			ecc-size = <16>;
+		};
+	};
+};

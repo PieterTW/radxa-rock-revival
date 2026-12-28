@@ -10,6 +10,7 @@ Goal: a clean, as-current-as-practical Linux system running from the board's int
 - How the board replaced its own system over Ethernet, and why: [docs/nand-over-ssh.md](docs/nand-over-ssh.md) ([scripts](scripts/nand-over-ssh))
 - Linux 6.18 and 7.4 for this board: [docs/mainline.md](docs/mainline.md), [HDMI](docs/hdmi.md), [NAND](docs/open-nand-driver.md), [Wi-Fi](docs/wifi.md), [Docker](docs/docker.md) ([sources](kernel/mainline))
 - The patched 3.0.36 kernel that came before it: [docs/kernel.md](docs/kernel.md)
+- Restarts by itself after a crash or freeze: [docs/recovery.md](docs/recovery.md)
 - Load, heat and power test: [docs/health.md](docs/health.md)
 - Look inside Rockchip images: [inspect_rk.py](scripts/inspect_rk.py), [extract_rk.py](scripts/extract_rk.py)
 
