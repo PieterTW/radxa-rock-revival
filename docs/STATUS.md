@@ -12,6 +12,7 @@
   The card also holds a verified image of the whole NAND from before the first write (`/root/nandbackup`). Restoring that is not tested.
 - SSH on the NAND system: keys only (`DROPBEAR_OPTS="-w -s"`), no root login. The SD card's own system still allows password login.
 - Wi-Fi: works and reconnects by itself after a restart, see [wifi.md](wifi.md). With the cable unplugged it switches to Wi-Fi by itself (15 of 15 pings, HTTPS works).
+- In its enclosure: passed a 17-minute load, power and Wi-Fi test, see [health.md](health.md). The chip has no temperature sensor.
 - Open: sound, other HDMI modes, a nearly full disk, one unexplained freeze or network dropout with an early 6.18 kernel. Power cuts were tested on 6.18, not on 7.4.
 
 The sections below describe earlier stages.
