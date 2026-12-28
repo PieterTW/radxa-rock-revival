@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Copy the running Alpine system (on SD) to the NAND's linuxroot partition. ERASES that partition.
 # Needs the patched NAND module to be loaded, see docs/kernel.md. The NAND kernel (mtd0) is not touched.
 set -e

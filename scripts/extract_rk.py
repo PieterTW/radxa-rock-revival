@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import struct,sys,mmap,hashlib
 f=open(sys.argv[1],'rb'); m=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
 io=struct.unpack_from('<I',m,0x21)[0]

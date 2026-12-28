@@ -1,3 +1,7 @@
+ARM: rockchip: set the RK3188's memory priorities, so the display doesn't starve
+
+Values from Rockchip's 3.0 kernel. Without them the HDMI picture breaks up. See docs/hdmi.md.
+
 --- a/arch/arm/mach-rockchip/rockchip.c
 +++ b/arch/arm/mach-rockchip/rockchip.c
 @@ -46,8 +46,31 @@

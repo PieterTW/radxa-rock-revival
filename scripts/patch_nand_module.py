@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Make Rockchip's closed NAND module (3.0.36+) usable on a system that was started from an SD card.
 
 NandInit() starts the NAND, then checks what the bootloader recorded as boot media. For SD (4 or 8) it

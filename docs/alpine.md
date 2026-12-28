@@ -1,5 +1,8 @@
 # Alpine on the Rock Pro (2026-12-27)
 
+*The first step, with the 3.0 kernel and an SD card. OpenSSH logins work again since Linux 6.18; the rest of the table was not retested. For the current
+system see [STATUS.md](STATUS.md), [recovery.md](recovery.md) and [wifi.md](wifi.md).*
+
 Alpine 3.25.1 (armv7) boots from the SD card with our patched 3.0.36 kernel. About 170 MB on disk, 23 MB of memory in use after boot.
 Working: Ethernet (DHCP), SSH login and scp, `doas`, `apk`, HTTPS, HDMI 1080p, clock sync, restart. Not tested: NAND, Wi-Fi, sound.
 

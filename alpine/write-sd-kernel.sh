@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Usage: write-sd-kernel.sh <boot.img> <sha256> ; run on the system on the SD card. Writes sector 0x4000, reads back.
 I=$1; H=$2; D=/dev/mmcblk0; N=$(wc -c < "$I" | tr -d ' ')
 [ "$(sha256sum < "$I" | cut -d' ' -f1)" = "$H" ] || { echo "transfer damaged, nothing written"; exit 1; }

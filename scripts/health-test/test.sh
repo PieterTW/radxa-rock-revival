@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # 17-minute health test: idle 2 min, all cores 10 min, load jumps 3 min, cool down 2 min. Run as root, detached.
 # Checks every calculation, logs CPU speed, work done, Wi-Fi signal and packet loss. Stops at the first wrong result.
 O=${1:-/root/health}; W=/run/health; mkdir -p $O $W; rm -f $W/* $O/*

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Find known data in raw NAND pages to learn the vendor's page layout.
 Usage: nand_layout.py <raw pages from nanddump -n -o> <image>..."""
 import sys

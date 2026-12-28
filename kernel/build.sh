@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
 # Build Radxa's 3.0.36 kernel for the Rock Pro. Run on x86-64 Linux with: git build-essential bc lzop perl xz-utils
 # Usage: [CONFIG=file] build.sh <work dir> [patch ...]
 # Default: config-revival (our features). CONFIG=config-rabian-2018 gives Radxa's original settings.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /*
  * Watch the ACT8846 power chip of the Radxa Rock: pmic-watch <seconds>. Run as root.
  * Reports input voltage below 4.0 V, chip above 120 C (flag, not a measurement), and main converters out of range.

@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
 # Build a mainline kernel with appended device tree for the Rock Pro.
 # Usage: build.sh <unpacked linux source> <rk_ftl_arm_v7.S> [config]; needs gcc-arm-linux-gnueabihf flex bison bc libssl-dev python3
 # rk_ftl_arm_v7.S: drivers/rk_nand/ in github.com/rockchip-linux/kernel, branch develop-6.1 (GPL)

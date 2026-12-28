@@ -1,4 +1,5 @@
 #!/bin/bash
+# SPDX-License-Identifier: MIT
 # Runs inside the in-memory system. "check" only tests; "go" replaces the NAND root filesystem.
 exec > >(tee -a /tmp/flash.log) 2>&1
 D=/dev/mtdblock1; SIZE=1914699776; MB=1826; W=b1e1583d3ad6bee3b1e2508088d004310c63f82809d9c1ade7e9cc9992db3878

@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Usage: write-nand-kernel.sh <boot.img> <sha256> <old boot.img> <old sha256>
 # Writes a boot image to the NAND's boot partition, reads it back, and restores the old one if that fails.
 # Works under 3.0.36 (/dev/mtdblock0) and under 6.18 (/dev/rknand_boot, normally locked). Keep both images on the board.

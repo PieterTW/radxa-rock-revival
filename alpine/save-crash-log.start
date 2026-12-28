@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # /etc/local.d: after a crash or freeze, keep the last kernel messages in /var/log/crash (newest 10). They survive a
 # restart in memory, not a power cut. Needs the ramoops memory from kernel/mainline/radxarock-crash-log.dtsi.
 P=/sys/fs/pstore; mountpoint -q $P || mount -t pstore pstore $P || exit 0

@@ -1,5 +1,7 @@
-  Kernel: arch/arm/boot/zImage is ready
-ed41bd085c7a7e2a1278a6b7451a15d4ab2e81d5678c63c36b9b72c3ef03043a  /root/m/zdtb-hdmi3
+drm/rockchip: vop: RK3188 has its clock polarity in bit 7, not with the pin polarities
+
+Needed for HDMI through the RK616 on the Radxa Rock Pro. See docs/hdmi.md.
+
 --- a/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
 +++ b/drivers/gpu/drm/rockchip/rockchip_vop_reg.c
 @@ -571,7 +571,8 @@

@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+# SPDX-License-Identifier: MIT
+# The kernel sets the time from the clock chip, which is right after a restart or a crash but empty after a power cut.
+# Then start from the last saved time instead of 1970; network time does the rest. Alpine's swclock always goes back to
+# the saved time, its hwclock doesn't have one. "/etc/init.d/board-clock save" runs hourly from cron.
+description="Sets the time when the clock chip has none"
+extra_started_commands="save"
+file=/var/lib/misc/openrc-shutdowntime
+
+depend() { provide clock; }
+start() {
+	ebegin "Checking the time"
+	[ "$(date +%Y)" -ge 2026 ] || swclock "$file"
+	eend $?
+}
+save() { [ "$(date +%Y)" -lt 2026 ] || swclock --save "$file"; }
+stop() { save; }

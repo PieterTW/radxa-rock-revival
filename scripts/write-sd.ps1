@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Write an image to an SD card and verify it by reading it back. ERASES THE CARD. Needs PowerShell 7 as administrator.
 # Generalised from the version used in session 1; this parameterised version has not been run yet.
 # Find the values with Get-Disk. Name and size must match, so a wrong disk number is refused.

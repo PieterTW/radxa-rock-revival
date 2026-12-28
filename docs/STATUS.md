@@ -3,7 +3,7 @@
 ## Current state
 **The board runs Linux 7.4.0 and Alpine 3.25.1 from its own NAND, no SD card needed.**
 - 7.4 is a short-lived stable series: move to 7.5 a few weeks after it appears, or go back to 6.18 (longterm). 6.18.71 is still in `/root/kernels`.
-- Works: Ethernet, SSH, HDMI (1080p text console), NAND reading and writing, clean restarts, start after a power cut, hardware watchdog (tested).
+- Works: Ethernet, SSH, HDMI (1080p text console), NAND reading and writing, clean restarts, power cuts while writing (on 6.18 and 7.4), hardware watchdog (tested).
 - About 50 MB of memory in use. 6.9 GB free.
 - How: [mainline.md](mainline.md), [hdmi.md](hdmi.md), [open-nand-driver.md](open-nand-driver.md). Build: `kernel/mainline/build.sh`.
 - Kernels are in `/root/kernels` on the board. Install one with `write-nand-kernel.sh <new> <sha256> <current> <sha256>`: it verifies, and puts the current one back if that fails.
@@ -17,8 +17,7 @@
 - Recovers by itself from crashes, a hanging system and dead Wi-Fi, see [recovery.md](recovery.md).
 
 ## Open
-- **Power cuts:** tested on 6.18, not on 7.4.
-- **Restoring:** the NAND image on the SD card was never restored as a test.
+- **Restoring:** the NAND image on the SD card was never restored as a test: that would overwrite a working board.
 - **Not set up:** Bluetooth, sound, graphics and video acceleration, infrared, other HDMI modes.
 - One freeze or network dropout with an early 6.18 kernel was never explained.
 

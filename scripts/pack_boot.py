@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Rebuild a Rockchip (Android-format) boot image with another kernel, keeping the ramdisk.
 Usage: python pack_boot.py <original boot.img> <zImage or 'same'> <output>"""
 import hashlib, struct, sys

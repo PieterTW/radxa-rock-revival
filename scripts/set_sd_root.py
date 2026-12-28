@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Change root= in a Rockchip parameter block (PARM + length + text + rkcrc).
 Usage: python set_sd_root.py <parameter area> <old root> <new root> <output>"""
 import struct, sys

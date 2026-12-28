@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Write test for the internal NAND under 6.18, run as root from the SD card's system. Everything it writes stays in root/wtest on the NAND.
 # test.sh start    start the FTL for writing, check the filesystem and the old files
 # test.sh write    write a big file and many small ones, read back from flash

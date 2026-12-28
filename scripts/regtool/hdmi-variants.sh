@@ -1,4 +1,5 @@
 #!/bin/sh
+# SPDX-License-Identifier: MIT
 # Show variants 1-8 of the RK616 settings, 10 s each, until /tmp/stop exists (at most 20 minutes)
 r() { regtool r $1 $2 >/dev/null; }
 m() { regtool m $1 $2 >/dev/null; }

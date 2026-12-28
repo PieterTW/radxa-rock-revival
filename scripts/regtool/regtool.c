@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 /* Read and write registers on the running board, for debugging HDMI.
  * regtool m ADDR [VAL]   32-bit memory mapped register
  * regtool r REG [VAL]    RK616 register (I2C bus 2, address 0x50)

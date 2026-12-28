@@ -1,4 +1,5 @@
 #!/sbin/openrc-run
+# SPDX-License-Identifier: MIT
 # Clock service for kernel 3.0: Alpine's own ntpd script needs ambient capabilities (Linux 4.3),
 # so this one runs busybox ntpd as root.
 name="busybox ntpd (kernel 3.0)"

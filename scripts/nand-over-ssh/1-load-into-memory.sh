@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 exec >/tmp/ram.log 2>&1
 set -e
 R=/ram; mkdir -p $R; mountpoint -q $R || mount -t tmpfs -o size=1500m,mode=755 tmpfs $R

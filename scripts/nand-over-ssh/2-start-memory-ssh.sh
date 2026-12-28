@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 set -e
 R=/ram; mkdir -p $R/root/.ssh $R/dev/pts; chmod 700 $R/root $R/root/.ssh; cp /tmp/ramkey.pub $R/root/.ssh/authorized_keys; chmod 600 $R/root/.ssh/authorized_keys; chown -R root:root $R/root
 find $R/usr/sbin $R/usr/bin $R/sbin $R/bin -type f | while read b; do ldd $b 2>/dev/null; done | awk '{for(i=1;i<=NF;i++) if($i ~ /^\//) print $i}' | grep -v '^/ram' | sort -u > /tmp/libs.txt
