@@ -1,14 +1,16 @@
 # Status (2026-12-28)
 
 ## Current state
-**The board runs Linux 6.18.71 and Alpine 3.25.1 from its own NAND, no SD card needed.**
+**The board runs Linux 7.4.0 and Alpine 3.25.1 from its own NAND, no SD card needed.**
+- 7.4 is a short-lived stable series: move to 7.5 a few weeks after it appears, or go back to 6.18 (longterm). 6.18.71 is still in `/root/kernels`.
 - Works: Ethernet, SSH, HDMI (1080p text console), NAND reading and writing, clean restarts, start after a power cut, hardware watchdog (started; a freeze was not simulated).
 - About 50 MB of memory in use. 6.9 GB free.
 - How: [mainline.md](mainline.md), [hdmi.md](hdmi.md), [open-nand-driver.md](open-nand-driver.md). Build: `kernel/mainline/build.sh`.
 - Kernels are in `/root/kernels` on the board. Install one with `write-nand-kernel.sh <new> <sha256> <current> <sha256>`: it verifies, and puts the current one back if that fails.
-- Rescue: the SD card starts the same 6.18 kernel with the NAND's system, so it helps against a bad kernel in NAND, **not** against a damaged system in NAND.
-  It also holds a verified image of the whole NAND from before the first write (`/root/nandbackup` on its second partition). Restoring that is not tested.
-- Open: default password, sound, Wi-Fi, other HDMI modes, a nearly full disk, one unexplained freeze or network dropout with an early 6.18 kernel.
+- Rescue: the SD card has its own Alpine and a 7.4 kernel that leaves the NAND alone until told otherwise. Start the NAND with `echo rw > .../mode`
+  ([open-nand-driver.md](open-nand-driver.md)), then put back a kernel with `write-nand-kernel.sh`; its `/root/kernels` has all kernels.
+  The card also holds a verified image of the whole NAND from before the first write (`/root/nandbackup`). Restoring that is not tested.
+- Open: default password, sound, Wi-Fi, other HDMI modes, a nearly full disk, one unexplained freeze or network dropout with an early 6.18 kernel. Power cuts were tested on 6.18, not on 7.4.
 
 The sections below describe earlier stages.
 

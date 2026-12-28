@@ -15,8 +15,9 @@ Rockchip's 2013 SD loader starts Linux 6.18.71 with the card's unchanged Alpine.
 UART2 is a separate 4-pin row between the SD slot and the micro-USB port: `3.3 RX TX GND` (from [Radxa's photo](https://wiki.radxa.com/Rock/uart)).
 115200 baud, 3.3 V adapter, cross TX and RX, leave `3.3` unconnected.
 
-## Linux 7.4 (2026-12-28, experiment on the SD card)
+## Linux 7.4 (2026-12-28, first on the SD card, then on NAND)
 - Built with the same `kernel/mainline/build.sh`; only the kernel command line in `revival.config` changed (`root=/dev/mmcblk0p2`, no `rknand.start`).
 - Changes our drivers needed: three renamed functions or types in the DRM code (`rk616.c`), and `jiffies_to_msecs` is no longer a real symbol (`rknand`).
   The sources now build on both 6.18 and 7.4.
-- Works: start, Ethernet, HDMI (login prompt seen on the monitor), watchdog service. NAND was only read, not written. 6.18 (longterm) stays the kernel on NAND.
+- Works: start, Ethernet, HDMI (login prompt seen on the monitor), watchdog service. The NAND write test passed, also after a restart.
+- Installed on NAND the same day (7.4.0-revival-nand1); starts without SD card.
