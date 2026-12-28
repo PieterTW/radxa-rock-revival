@@ -19,4 +19,4 @@ UART2 is a separate 4-pin row between the SD slot and the micro-USB port: `3.3 R
 - Built with the same `kernel/mainline/build.sh`; only the kernel command line in `revival.config` changed (`root=/dev/mmcblk0p2`, no `rknand.start`).
 - Changes our drivers needed: three renamed functions or types in the DRM code (`rk616.c`), and `jiffies_to_msecs` is no longer a real symbol (`rknand`).
   The sources now build on both 6.18 and 7.4.
-- Works: start, Ethernet, HDMI signal, watchdog. NAND was only read, not written. 6.18 (longterm) stays the kernel on NAND.
+- Works: start, Ethernet, HDMI (login prompt seen on the monitor), watchdog service. NAND was only read, not written. 6.18 (longterm) stays the kernel on NAND.
