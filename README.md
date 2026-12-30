@@ -3,6 +3,8 @@
 A 2014 [Radxa Rock Pro](https://wiki.radxa.com/Rock) (Rockchip RK3188, 2 GB RAM, 8 GB NAND) running **Linux 7.4 and Alpine 3.25 from its own internal NAND**,
 no SD card needed. The last official system for it was Debian 8 with Linux 3.0.36.
 
+![Terminal on the board: uname shows Linux 7.4.0, Alpine 3.25.1, a four-core Rockchip processor, a 7.3 GB root file system and no SD card](docs/images/linux-7.4.png)
+
 Done in two days, 27 and 28 December 2026, by a person and an AI coding agent (Claude Code): the person decided, plugged and looked at
 the screen; the agent wrote the code, ran the tests and wrote these pages.
 
@@ -14,6 +16,12 @@ the screen; the agent wrote the code, ran the tests and wrote these pages.
 | Ethernet, Wi-Fi | Falls back to Wi-Fi when the cable is unplugged. [How](docs/wifi.md) |
 | Docker | With container networks and memory limits. [How](docs/docker.md) |
 | Recovery | Restarts after a crash or when the system stops responding, and keeps the last messages. [How](docs/recovery.md) |
+
+The start-up log, with the root file system mounted from the NAND:
+
+![Kernel log: Linux 7.4.0 starts, the NAND driver finds the flash, and the root file system is mounted from it after 2.5 seconds](docs/images/nand-boot.png)
+
+*Both pictures are real output from the board, read over SSH and drawn as a terminal window.*
 
 Not set up: Bluetooth, sound, graphics and video acceleration. Current state and open points: [docs/STATUS.md](docs/STATUS.md).
 
